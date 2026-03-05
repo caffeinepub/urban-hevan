@@ -1,0 +1,223 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Font Face Declarations ─────────────────────────────────────── */
+@font-face {
+  font-family: "Fraunces";
+  src: url("/assets/fonts/Fraunces.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Cabinet Grotesk";
+  src: url("/assets/fonts/CabinetGrotesk.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "General Sans";
+  src: url("/assets/fonts/GeneralSans.woff2") format("woff2");
+  font-weight: 200 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ─── Design Tokens (Dark Luxury Architecture Theme) ────────────── */
+@layer base {
+  :root {
+    --radius: 0.125rem;
+
+    /* Core palette — near-black bg, warm gold accent */
+    --background: 0.09 0.004 285;
+    --foreground: 0.96 0.005 95;
+
+    --card: 0.12 0.005 285;
+    --card-foreground: 0.96 0.005 95;
+
+    --popover: 0.12 0.005 285;
+    --popover-foreground: 0.96 0.005 95;
+
+    /* Gold accent as primary */
+    --primary: 0.72 0.12 75;
+    --primary-foreground: 0.09 0.004 285;
+
+    --secondary: 0.18 0.006 285;
+    --secondary-foreground: 0.96 0.005 95;
+
+    --muted: 0.18 0.006 285;
+    --muted-foreground: 0.55 0.01 285;
+
+    --accent: 0.72 0.12 75;
+    --accent-foreground: 0.09 0.004 285;
+
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+
+    --border: 0.22 0.008 285;
+    --input: 0.22 0.008 285;
+    --ring: 0.72 0.12 75;
+
+    --chart-1: 0.72 0.12 75;
+    --chart-2: 0.6 0.08 160;
+    --chart-3: 0.5 0.08 220;
+    --chart-4: 0.65 0.15 50;
+    --chart-5: 0.55 0.1 310;
+
+    --sidebar: 0.12 0.005 285;
+    --sidebar-foreground: 0.96 0.005 95;
+    --sidebar-primary: 0.72 0.12 75;
+    --sidebar-primary-foreground: 0.09 0.004 285;
+    --sidebar-accent: 0.18 0.006 285;
+    --sidebar-accent-foreground: 0.96 0.005 95;
+    --sidebar-border: 0.22 0.008 285;
+    --sidebar-ring: 0.72 0.12 75;
+
+    /* Custom architecture tokens */
+    --gold: 0.72 0.12 75;
+    --gold-light: 0.82 0.09 80;
+    --gold-dark: 0.58 0.14 68;
+    --surface-1: 0.12 0.005 285;
+    --surface-2: 0.15 0.006 285;
+    --surface-3: 0.19 0.007 285;
+    --text-primary: 0.96 0.005 95;
+    --text-secondary: 0.70 0.008 285;
+    --text-muted: 0.45 0.006 285;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "General Sans", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+}
+
+/* ─── Custom Utilities ──────────────────────────────────────────── */
+@layer utilities {
+  .font-display {
+    font-family: "Fraunces", serif;
+  }
+
+  .font-heading {
+    font-family: "Cabinet Grotesk", sans-serif;
+  }
+
+  .text-gold {
+    color: oklch(var(--gold));
+  }
+
+  .text-gold-light {
+    color: oklch(var(--gold-light));
+  }
+
+  .bg-gold {
+    background-color: oklch(var(--gold));
+  }
+
+  .bg-surface-1 {
+    background-color: oklch(var(--surface-1));
+  }
+
+  .bg-surface-2 {
+    background-color: oklch(var(--surface-2));
+  }
+
+  .bg-surface-3 {
+    background-color: oklch(var(--surface-3));
+  }
+
+  .border-gold {
+    border-color: oklch(var(--gold));
+  }
+
+  .border-gold-subtle {
+    border-color: oklch(var(--gold) / 0.3);
+  }
+
+  .text-text-secondary {
+    color: oklch(var(--text-secondary));
+  }
+
+  .text-text-muted {
+    color: oklch(var(--text-muted));
+  }
+
+  /* Grain texture overlay */
+  .grain-overlay::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.05'/%3E%3C/svg%3E");
+    opacity: 0.035;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Gold gradient line */
+  .gold-line {
+    background: linear-gradient(
+      90deg,
+      transparent,
+      oklch(var(--gold)),
+      transparent
+    );
+    height: 1px;
+  }
+
+  /* Section label style */
+  .section-label {
+    font-family: "Cabinet Grotesk", sans-serif;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: oklch(var(--gold));
+  }
+
+  /* Hover image zoom */
+  .img-zoom {
+    overflow: hidden;
+  }
+  .img-zoom img {
+    transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  .img-zoom:hover img {
+    transform: scale(1.06);
+  }
+}
+
+/* ─── Scrollbar ─────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: oklch(var(--background));
+}
+::-webkit-scrollbar-thumb {
+  background: oklch(var(--gold) / 0.4);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: oklch(var(--gold) / 0.7);
+}
+
+/* ─── Selection ─────────────────────────────────────────────────── */
+::selection {
+  background: oklch(var(--gold) / 0.3);
+  color: oklch(var(--text-primary));
+}
